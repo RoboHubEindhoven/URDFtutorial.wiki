@@ -1,0 +1,25 @@
+# Intro
+Sometimes the robot you are building from pre-built parts like in our project we are using a universal robot 3 as the arm of our robot. For these situations, it is really easy if you didn't have to build a fully new URDF. In this tutorial, you will be explained how to put URDFs together in a way that you can easily change different parts of your robot.
+
+## What you need for this tutorial:
+Because we are using the UR3 arm you will need to download the ur-description. Do that by launching:
+```
+sudo apt-get install ros-kinetic-ur-description
+```
+to install the needed package just gitclone:
+```
+git clone "add link ask marian first" 
+```
+
+
+## Steps:
+- First try to run:
+```
+roslauch urdf_tutorial_adding robot_des.launch
+```
+If everything is installed correctly you should be able to see this.:
+![visualisation in rviz](https://github.com/RoboHubEindhoven/URDFtutorial/blob/master/Pictures%20for%20URDF%20tutorial/rvis_urdf_tutorial_adding.png)
+You shouldn't be able to move the arm around you need Moveit! for that to also move the arm see [this ros assignment](https://github.com/RoboHubEindhoven/ur3_ros_assignment_2). Here is a package where you can actually move the arm.
+
+- To get an urdf you build, in SolidWorks or wrote in a text file, visualized in rviz. You need to build a launch file that starts rviz and uses your urdf as the robot_description.
+

@@ -6,20 +6,30 @@ Because we are using the UR3 arm you will need to download the ur-description. D
 ```
 sudo apt-get install ros-kinetic-ur-description
 ```
-to install the needed package just gitclone:
+to install the needed package just git clone:
 ```
-git clone "add link ask marian first" 
+git clone "add link ask Marian first" 
 ```
 
 
 ## Steps:
-- First try to run:
+- First, try to run:
 ```
 roslauch urdf_tutorial_adding robot_des.launch
 ```
 If everything is installed correctly you should be able to see this.:
-![visualisation in rviz](https://github.com/RoboHubEindhoven/URDFtutorial/blob/master/Pictures%20for%20URDF%20tutorial/rvis_urdf_tutorial_adding.png)
+![visualization in rviz](https://github.com/RoboHubEindhoven/URDFtutorial/blob/master/Pictures%20for%20URDF%20tutorial/rvis_urdf_tutorial_adding.png)
 You shouldn't be able to move the arm around you need Moveit! for that to also move the arm see [this ros assignment](https://github.com/RoboHubEindhoven/ur3_ros_assignment_2). Here is a package where you can actually move the arm.
 
-- To get an urdf you build, in SolidWorks or wrote in a text file, visualized in rviz. You need to build a launch file that starts rviz and uses your urdf as the robot_description.
+- To get an URDF you build, in SolidWorks or wrote in a text file, visualized in rviz. You need to build a launch file that starts rviz and uses your URDF as the robot_description. You can copy the [robot_des.launch](www.google.com) from this tutorial to make your own launch file. Just turn this line:
+```
+<param name="robot_description" command="$(find xacro)/xacro '$(find urdf_tutorial_adding)/urdf/arm_with_gripper.urdf.xacro'" />
+```
+into:
+```
+<param name="robot_description" command="$(find xacro)/xacro '$(find <your_package>)/urdf/<your_file_name>'" />
+```
+The file name can be either be .urdf or .urdf.xacro
+
+- When you are adding different URDFs together you need a main URDF. Her
 

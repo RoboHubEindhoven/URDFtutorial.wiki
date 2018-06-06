@@ -1,0 +1,1 @@
+![](https://github.com/RoboHubEindhoven/URDFtutorial/blob/master/Pictures%20for%20URDF%20tutorial/final_version_TRANSPARENT.png)

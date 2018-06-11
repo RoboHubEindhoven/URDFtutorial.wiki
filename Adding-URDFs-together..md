@@ -1,5 +1,7 @@
 # Intro
 Sometimes the robot you are building from pre-built parts like in our project we are using a universal robot 3 as the arm of our robot. For these situations, it is really easy if you didn't have to build a fully new URDF. In this tutorial, you will be explained how to put URDFs together in a way that you can easily change different parts of your robot.
+## Prerequisites:
+You should have installed ROS. 
 
 ## What you need for this tutorial:
 Because we are using the UR3 arm you will need to download the ur-description. Do that by launching:
@@ -15,7 +17,7 @@ git clone "add link ask Marian first"
 ## Steps:
 - First, try to run:
 ```
-roslauch urdf_tutorial_adding robot_des.launch
+roslaunch urdf_tutorial_adding robot_des.launch
 ```
 If everything is installed correctly you should be able to see this.:
 ![visualization in rviz](https://github.com/RoboHubEindhoven/URDFtutorial/blob/master/Pictures%20for%20URDF%20tutorial/rvis_urdf_tutorial_adding.png)
@@ -29,12 +31,12 @@ If you cant see the robot, make sure you added "RobotModel" in the display tab i
 ```
 into:
 ```
-<param name="robot_description" command="$(find xacro)/xacro '$(find <your_package>)/urdf/<your_file_name>'" />
+<param name="robot_description" command="$(find xacro)/xacro '$(find <your_package>)/urdf/<your_file_name>.urdf.xacro'" />
 ```
 The file name can be either be .urdf or .urdf.xacro, but when the file isn't using xacro just use:
 ```
-<param name="robot_description" textfile="$(find gripper_ur)/urdf/gripper_ur_with_movement.urdf" />
+<param name="robot_description" textfile="$(find <your_package>)/urdf/<your_file_name>.urdf" />
 ```
 
-- When you are adding different URDFs together you need a main URDF. The [arm with gripper URDF](https://github.com/RoboHubEindhoven/URDFtutorial/blob/master/urdf_tutorial_adding/urdf/arm_with_gripper.urdf.xacro) is a combining URDF. It includes the urdf of the base, arm and the gripper. It also adds a world link to use as the fixed frame.
+- When you are adding different URDFs together you need a main URDF and you need to add the xacro's. The [arm with gripper URDF](https://github.com/RoboHubEindhoven/URDFtutorial/blob/master/urdf_tutorial_adding/urdf/arm_with_gripper.urdf.xacro) is a combining URDF. It includes the urdf of the base, arm and the gripper. It also adds a world link to use as the fixed frame.
 - To use a URDF in the combination URDF you will need to modify the URDF a little bit. 

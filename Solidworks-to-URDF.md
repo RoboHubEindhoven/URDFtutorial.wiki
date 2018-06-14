@@ -59,4 +59,87 @@
 ![In the property manager, change "Joint Types"  if needed](https://github.com/RoboHubEindhoven/URDFtutorial/blob/master/Pictures%20for%20URDF%20tutorial/URDF011-add%20joints%20at%20urdf%20exporter.png)
 
 * Export the file, check if everything is correct and chose a name and path for the file
+
 **The file name is not allowed to contain capital letters or spaces and the file ending can be deleted**
+
+# In Linux:
+* Copy the generated URDF folder to the src folder of the catkin workspace
+* Change the following line in the file package.xml from this folder
+
+```
+ <maintainer email="me2email.com" />
+```
+
+Change it to:
+
+```
+ <maintainer email="me@email.com" />
+```
+
+* You can choose this adress or fill in your own email adress
+
+In the terminal  do:
+
+```
+cd ~/catkin_ws
+catkin_make
+```
+
+* Now the catkin make should be able to be done without any problems
+* After the catkin make, go to the launch folder and open display.launch in a text editor and change the word "robots" to "urdf" in the following line:
+
+```
+textfile="$(find assembly_gripper_urx)/robots/assembly_gripper_urx.urdf" />
+```
+
+Into:
+
+```
+textfile="$(find assembly_gripper_urx)/urdf/assembly_gripper_urx.urdf" />
+```
+
+In the terminal  do:
+
+```
+cd ~/catkin_ws
+catkin_make
+```
+
+* Now open the display.launch file with the following command in the terminal:
+
+```
+roslaunch assembly_gripper_urx display.launch
+```
+
+**HINT:**
+It can occur that some joint names are not unique, then possibly something went wrong with the naming of the joints or similar and some names of the joints need to be changed
+
+* When RViz opens, you need to select the base_link as Fixed Frame and add the robot model
+
+![The gripper in RViz](https://github.com/RoboHubEindhoven/URDFtutorial/blob/master/Pictures%20for%20URDF%20tutorial/URDF012-import%20to%20rviz.png)
+
+* Close RViz and run the MoveIt! setup assistant that gets installed with MoveIt!. More information about the setup assistant can be found [here](http://docs.ros.org/hydro/api/moveit_setup_assistant/html/doc/tutorial.html).
+
+* Start the setup assistant with the following command:
+
+```
+roslaunch moveit_setup_assistant setup_assistant.launch
+```
+
+![MoveIt! setup assistant](https://github.com/RoboHubEindhoven/URDFtutorial/blob/master/Pictures%20for%20URDF%20tutorial/URDF013-moveit%20setup%20assistant.png)
+
+* Then follow the instructions of the setup assistant website
+* When finished with the setup assistant, you can launch the demo.launch file after you made again a catkin_make with:
+
+```
+cd ~/catkin_ws
+catkin_make
+```
+
+* Now the gripper can be used within MoveIt!.
+
+![The gripper within MoveIt!](https://github.com/RoboHubEindhoven/URDFtutorial/blob/master/Pictures%20for%20URDF%20tutorial/URDF014-move%20gripper.png)
+
+
+
+

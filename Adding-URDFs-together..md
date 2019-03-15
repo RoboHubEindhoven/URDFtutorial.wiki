@@ -10,7 +10,7 @@ sudo apt-get install ros-kinetic-ur-description
 ```
 to install the needed package just git clone:
 ```
-git clone "add link ask Marian first" 
+git clone https://github.com/RoboHubEindhoven/URDFtutorial.git 
 ```
 
 
